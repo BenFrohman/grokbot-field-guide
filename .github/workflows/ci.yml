@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04  # ubuntu-latest has no Python 3.9 builds in setup-python
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile
+        run: python3 -m py_compile scripts/field_check.py tests/test_field_check.py tools/render_cards.py
+      - name: Unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Newcomer example needs tightening (exit 1)
+        run: |
+          set +e
+          python3 scripts/field_check.py diagnose --file examples/newcomer_vague.txt
+          test $? -eq 1
+      - name: Stuck example needs tightening (exit 1)
+        run: |
+          set +e
+          python3 scripts/field_check.py diagnose --file examples/stuck_loop.txt --json
+          test $? -eq 1
+      - name: Avid example is ready (exit 0)
+        run: python3 scripts/field_check.py diagnose --file examples/avid_scoped.txt
+      - name: Segment checklists
+        run: |
+          for lvl in newcomer avid stuck; do
+            python3 scripts/field_check.py checklist --level "$lvl"
+          done
+      - name: Cards are committed
+        run: ls -la cards/*.png && test "$(ls cards/*.png | wc -l)" -eq 5

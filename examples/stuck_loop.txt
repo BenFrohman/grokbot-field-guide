@@ -1,0 +1,1 @@
+My bot keeps looping and retrying the same error again and again, burning tokens, and then it says it's done but nothing works. Don't stop until it works. Also rewrite the app, update the docs, and deploy it.

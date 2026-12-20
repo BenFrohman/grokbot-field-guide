@@ -1,0 +1,5 @@
+Write a Python script scripts/report.py that reads data/sales.csv and writes out/summary.md with totals by region.
+
+Verification: python3 -m unittest tests/test_report.py exits 0, and out/summary.md exists with one row per region. Show me the test output.
+
+Stop rule: at most 2 retries; do not modify any file outside scripts/ and out/; ask before any push or commit.
