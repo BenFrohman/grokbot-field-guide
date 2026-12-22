@@ -268,18 +268,18 @@ class TestRepoHygiene(unittest.TestCase):
         self.assertEqual(bad, [])
 
     def test_cards_present_and_sized(self):
-        try:
-            from PIL import Image
-        except ImportError:
-            self.skipTest("Pillow not installed")
+        # Read width/height straight from the PNG IHDR chunk (stdlib only, never skipped).
+        import struct
         names = ["card_01_cover.png", "card_02_newcomers.png", "card_03_avid.png",
                  "card_04_recovery.png", "card_05_quickstart.png"]
         for n in names:
             path = os.path.join(ROOT, "cards", n)
             self.assertTrue(os.path.exists(path), n)
             with open(path, "rb") as f:
-                self.assertEqual(f.read(8), b"\x89PNG\r\n\x1a\n")
-            self.assertEqual(Image.open(path).size, (1600, 1050), n)
+                head = f.read(24)
+            self.assertEqual(head[:8], b"\x89PNG\r\n\x1a\n", n)
+            self.assertEqual(head[12:16], b"IHDR", n)
+            self.assertEqual(struct.unpack(">II", head[16:24]), (1600, 1050), n)
 
 
 if __name__ == "__main__":
