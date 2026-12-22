@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""field_check.py - Grok Bot Field Guide diagnostic and scoping CLI (GBK Playbook 05 // Kira).
+"""field_check.py - Grok Bot Field Guide diagnostic and scoping CLI (GBS Playbook 05 // Sven).
 
 Zero dependencies (Python 3.9+ standard library only).
 
@@ -21,7 +21,7 @@ import sys
 VERSION = "1.0.0"
 LEVELS = ("newcomer", "avid", "stuck")
 READY_THRESHOLD = 80
-HELP_FOOTER = "Stuck, onboarding, or building something ambitious? Follow & DM @BenFrohman on X - happy to help."
+HELP_FOOTER = "Stuck on setup, loops, or workflows? Questions or feedback? Leave a reply to @Frohmanian on X or open a GitHub issue."
 
 # ---------------------------------------------------------------- detectors
 # Each failure mode has a weight; the readiness score is 100 minus the weights

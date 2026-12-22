@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Render the 5-card GBK Playbook 05 visual deck (1600x1050 PNG) with headless Chrome.
+"""Render the 5-card GBS Playbook 05 visual deck (1600x1050 PNG) with headless Chrome.
 
 Usage: python3 tools/render_cards.py
 Reads live data (unit-test count and the three example diagnoses) so the cards
 show executed values rather than hand-typed ones. All paths are relative to
-this repository; the Kira portrait is vendored at cards/assets/.
+this repository; the Sven portrait is vendored at cards/assets/.
 """
 import html
 import json
@@ -17,7 +17,7 @@ import tempfile
 
 KIT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARDS = os.path.join(KIT, "cards")
-PORTRAIT = os.path.join(CARDS, "assets", "kira_concept_b_noir.png")
+PORTRAIT = os.path.join(CARDS, "assets", "sven_avatar.png")
 CHROME = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
 W, H = 1600, 1050
 
@@ -32,14 +32,16 @@ CSS = FONTS + """
 * { box-sizing:border-box; margin:0; padding:0; }
 html,body { width:1600px; height:1050px; overflow:hidden; background:#08090B; }
 body { color:#F4F6F8; font-family:'Inter',sans-serif; position:relative;
-  background: radial-gradient(1200px 700px at 85% 10%, rgba(166,176,189,0.07), transparent 60%), linear-gradient(#08090B,#08090B); }
+  background: radial-gradient(1200px 700px at 85% 10%, rgba(16,185,129,0.09), transparent 60%), linear-gradient(#08090B,#08090B); }
 .frame { position:absolute; inset:28px; border:1px solid #1E232B; pointer-events:none; }
-.frame:after { content:''; position:absolute; left:-1px; top:-1px; width:64px; height:64px; border-left:2px solid #A6B0BD; border-top:2px solid #A6B0BD; }
-.frame:before { content:''; position:absolute; right:-1px; bottom:-1px; width:64px; height:64px; border-right:2px solid #A6B0BD; border-bottom:2px solid #A6B0BD; }
+.frame:after { content:''; position:absolute; left:-1px; top:-1px; width:64px; height:64px; border-left:2px solid #34D399; border-top:2px solid #34D399; }
+.frame:before { content:''; position:absolute; right:-1px; bottom:-1px; width:64px; height:64px; border-right:2px solid #34D399; border-bottom:2px solid #34D399; }
 .top { position:absolute; left:88px; right:88px; top:64px; display:flex; justify-content:space-between; align-items:center;
   font-family:'JetBrains Mono',monospace; font-size:20px; letter-spacing:3px; color:#A6B0BD; }
 .top .brand { color:#F4F6F8; font-weight:600; }
 .rule { position:absolute; left:88px; right:88px; height:1px; background:#1E232B; }
+.rule[style='top:112px'] { background:linear-gradient(to right, #10B981 0, #10B981 120px, #1E232B 120px); }
+.em { color:#34D399; }
 .foot { position:absolute; left:88px; right:88px; bottom:56px; display:flex; justify-content:space-between;
   font-family:'JetBrains Mono',monospace; font-size:18px; letter-spacing:2.5px; color:#A6B0BD; }
 .wrap { position:absolute; left:88px; right:88px; top:146px; }
@@ -50,7 +52,7 @@ h2.head { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:58p
 .lbl { font-family:'JetBrains Mono',monospace; font-size:17px; letter-spacing:3px; color:#A6B0BD; margin-bottom:14px; }
 pre { font-family:'JetBrains Mono',monospace; font-size:19px; line-height:1.55; color:#F4F6F8; white-space:pre; }
 .p { color:#A6B0BD; }
-.cta { border:1px solid #A6B0BD; background:#0E1115; }
+.cta { border:1px solid #10B981; background:#0E1115; }
 """
 
 
@@ -63,7 +65,7 @@ def page(body, extra_css=""):
 
 
 def header(right):
-    return f"<div class='top'><span class='brand'>GBK // KIRA</span><span>{e(right)}</span></div><div class='rule' style='top:112px'></div>"
+    return f"<div class='top'><span class='brand'>GBS <span class='em'>//</span> SVEN</span><span>{e(right)}</span></div><div class='rule' style='top:112px'></div>"
 
 
 def footer(left, right):
@@ -116,7 +118,7 @@ def blended_portrait(tmp):
             if lum < 22:
                 t = lum / 22.0
                 px[x, y] = tuple(round(bg[i] * (1 - t) + (r, g, b)[i] * t) for i in range(3))
-    out = os.path.join(tmp, "kira.png")
+    out = os.path.join(tmp, "sven.png")
     im.save(out)
     return out
 
@@ -130,7 +132,7 @@ def card_cover(d, tmp):
       -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%, #000 100%), linear-gradient(to bottom, #000 82%, transparent 100%);
       -webkit-mask-composite: source-in; }
     .copy { position:absolute; left:88px; top:190px; width:820px; z-index:2; }
-    .tag { display:inline-block; border:1px solid #A6B0BD; padding:10px 18px; font-family:'JetBrains Mono',monospace; font-size:20px; letter-spacing:4px; color:#F4F6F8; }
+    .tag { display:inline-block; border:1px solid #10B981; padding:10px 18px; font-family:'JetBrains Mono',monospace; font-size:20px; letter-spacing:4px; color:#F4F6F8; }
     h1.cover { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:104px; line-height:0.96; letter-spacing:-3px; margin-top:40px; }
     h1.cover span { display:block; color:#A6B0BD; }
     .sub { margin-top:36px; font-size:31px; line-height:1.38; color:#F4F6F8; width:640px; font-weight:400; }
@@ -143,14 +145,14 @@ def card_cover(d, tmp):
     <div class='pic'><img src='file://{portrait}'></div>
     {header("COMMUNITY FIELD GUIDE")}
     <div class='copy'>
-      <div class='tag'>GBK PLAYBOOK 05 // KIRA</div>
+      <div class='tag'>GBS PLAYBOOK 05 // SVEN</div>
       <h1 class='cover'>THE GROK BOT<span>FIELD GUIDE</span></h1>
       <div class='sub'>Zero-hype playbook for newcomers, power users, and anyone whose bot is stuck in loops</div>
       <div class='meta'>
         <div class='chip'>NEWCOMERS</div><div class='chip'>AVID USERS</div><div class='chip'>STUCK? RESET</div><div class='chip'>MIT</div>
       </div>
     </div>
-    <div class='name'><b>KIRA</b>GBK MASCOT</div>
+    <div class='name'><b>SVEN</b>GBS MASCOT</div>
     {footer("THE GROK BOT FIELD GUIDE", "PLAYBOOK 05 / 05")}
     """
     return page(body, css)
@@ -203,7 +205,7 @@ def card_newcomers(d):
         </div>
       </div>
     </div>
-    {footer("GBK PLAYBOOK 05 // KIRA", "scripts/field_check.py diagnose")}
+    {footer("GBS PLAYBOOK 05 // SVEN", "scripts/field_check.py diagnose")}
     """
     return page(body, css)
 
@@ -231,7 +233,7 @@ def card_avid(d):
       <h2 class='head'>From one-off chats to verified workflows.</h2>
       <div class='grid'>{cells}</div>
     </div>
-    {footer("GBK PLAYBOOK 05 // KIRA", "skill/SKILL.md")}
+    {footer("GBS PLAYBOOK 05 // SVEN", "skill/SKILL.md")}
     """
     return page(body, css)
 
@@ -267,7 +269,7 @@ def card_recovery(d):
       </table>
       <div class='note'>examples/stuck_loop.txt &rarr; readiness {st['score']}/100 &middot; exit {st['exit']} &middot; {len(st['issues'])} issues flagged</div>
     </div>
-    {footer("GBK PLAYBOOK 05 // KIRA", "checklist --level stuck")}
+    {footer("GBS PLAYBOOK 05 // SVEN", "checklist --level stuck")}
     """
     return page(body, css)
 
@@ -293,7 +295,7 @@ def card_quickstart(d, tmp):
     body = f"""
     {header("QUICKSTART + SUPPORT")}
     <div class='wrap'>
-      <div class='kicker'><b>04</b> / RUN THE DIAGNOSTIC + NEED HELP? DM ME</div>
+      <div class='kicker'><b>04</b> / RUN THE DIAGNOSTIC + NEED HELP? REPLY OR OPEN AN ISSUE</div>
       <h2 class='head'>Check the prompt. Ship the proof.</h2>
       <div class='grid'>
         <div class='box'><div class='lbl'>CLI</div><pre style='font-size:18px'><span class='p'>$</span> git clone https://github.com/BenFrohman/grokbot-field-guide
@@ -319,12 +321,12 @@ def card_quickstart(d, tmp):
       <div class='cta'>
         <div class='txt'>
           <div class='h'>COMMUNITY SUPPORT</div>
-          <div class='m'>Stuck on setup, loops, or workflows?<br><span>Follow &amp; DM @BenFrohman on X &mdash; happy to help.</span></div>
+          <div class='m'>Questions or feedback?<br><span>Leave a reply to @Frohmanian on X or open a GitHub issue.</span></div>
         </div>
         <img src='file://{portrait}'>
       </div>
     </div>
-    {footer("GBK // KIRA", "MIT © 2026 BENJAMIN FROHMAN")}
+    {footer("GBS // SVEN", "MIT © 2026 BENJAMIN FROHMAN")}
     """
     return page(body, css)
 

@@ -153,7 +153,9 @@ class TestLevels(unittest.TestCase):
             c = fc.checklist(lvl)
             self.assertEqual(c["level"], lvl)
             self.assertGreaterEqual(len(c["items"]), 5)
-            self.assertIn("@BenFrohman", c["help"])
+            self.assertIn("@Frohmanian", c["help"])
+            self.assertIn("open a GitHub issue", c["help"])
+            self.assertNotIn("DM", c["help"])
 
 
 class TestCLI(unittest.TestCase):
@@ -195,7 +197,8 @@ class TestCLI(unittest.TestCase):
         for key in ("score", "status", "issues", "checks", "scoped_template", "next_steps", "level", "help"):
             self.assertIn(key, d)
         self.assertEqual(len(d["checks"]), 5)
-        self.assertIn("@BenFrohman", d["help"])
+        self.assertIn("@Frohmanian", d["help"])
+        self.assertNotIn("DM", d["help"])
 
     def test_json_output_ready(self):
         p = run("diagnose", "--file", "examples/avid_scoped.txt", "--json")
@@ -207,7 +210,8 @@ class TestCLI(unittest.TestCase):
             p = run("checklist", "--level", lvl)
             self.assertEqual(p.returncode, 0)
             self.assertIn("[ ]", p.stdout)
-            self.assertIn("Follow & DM @BenFrohman on X", p.stdout)
+            self.assertIn("Leave a reply to @Frohmanian on X or open a GitHub issue", p.stdout)
+            self.assertNotIn("DM", p.stdout)
 
     def test_checklist_json(self):
         p = run("checklist", "--level", "newcomer", "--json")
@@ -240,7 +244,9 @@ class TestCLI(unittest.TestCase):
         self.assertIn("diagnose", p.stdout)
 
     def test_help_footer_in_diagnose(self):
-        self.assertIn("@BenFrohman", run("diagnose", "--prompt", "help").stdout)
+        out = run("diagnose", "--prompt", "help").stdout
+        self.assertIn("@Frohmanian", out)
+        self.assertNotIn("DM", out)
 
     def test_stdlib_only(self):
         src = open(SCRIPT, encoding="utf-8").read()

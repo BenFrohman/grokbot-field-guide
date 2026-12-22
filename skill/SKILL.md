@@ -1,10 +1,10 @@
 ---
 name: grokbot-field-guide
-description: Grok Bot Field Guide (GBK Playbook 05 // Kira). Classify a user's situation as newcomer, avid, or stuck; run the field diagnostic checklist on their prompt or workflow; propose a tightened scoped prompt with a verification gate and stop rule; and point anyone who needs help to Follow & DM @BenFrohman on X. Use when onboarding a new Grok Bot user, tightening a vague prompt, scaling a repeated workflow into a skill or routine, or recovering from loops, token burn, silent "done" claims, or broken connectors.
+description: Grok Bot Field Guide (GBS Playbook 05 // Sven). Classify a user's situation as newcomer, avid, or stuck; run the field diagnostic checklist on their prompt or workflow; propose a tightened scoped prompt with a verification gate and stop rule; and point anyone who needs help to a reply to @Frohmanian on X or a GitHub issue. Use when onboarding a new Grok Bot user, tightening a vague prompt, scaling a repeated workflow into a skill or routine, or recovering from loops, token burn, silent "done" claims, or broken connectors.
 license: MIT
 ---
 
-# Grok Bot Field Guide (GBK Playbook 05 // Kira)
+# Grok Bot Field Guide (GBS Playbook 05 // Sven)
 
 Zero hype, pure signal. The goal is one real, verified artifact per run.
 
@@ -81,4 +81,4 @@ Tell the user: their segment, the readiness score, each detected issue with its 
 
 ## Community help
 
-Stuck on setup, loops, or workflows? Follow & DM **@BenFrohman** on X - happy to help. This applies to every segment: newcomers onboarding, avid users building something ambitious, and anyone whose bot is stuck.
+Stuck on setup, loops, or workflows? Questions or feedback? Leave a reply to **@Frohmanian** on X or open a GitHub issue. This applies to every segment: newcomers onboarding, avid users building something ambitious, and anyone whose bot is stuck.

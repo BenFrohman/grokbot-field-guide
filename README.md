@@ -1,6 +1,6 @@
 # The Grok Bot Field Guide
 
-**GBK Playbook 05 // Kira** — zero-hype playbook for newcomers, power users, and anyone whose bot is stuck in loops.
+**GBS Playbook 05 // Sven** — zero-hype playbook for newcomers, power users, and anyone whose bot is stuck in loops.
 
 The kit pairs a drop-in Grok Bot skill ([skill/SKILL.md](skill/SKILL.md)) with a standalone, zero-dependency Python 3 diagnostic and scoping CLI ([scripts/field_check.py](scripts/field_check.py)) and a 5-card visual playbook ([cards/](cards/)).
 
@@ -73,7 +73,7 @@ $ python3 scripts/field_check.py checklist --level newcomer
   [ ] 2. Name the exact verification check: the command to run or the property to see.
   [ ] 3. Never ask for vague magic ('make $10k', 'fix everything'); ask for a testable output.
   ...
-Stuck, onboarding, or building something ambitious? Follow & DM @BenFrohman on X - happy to help.
+Stuck on setup, loops, or workflows? Questions or feedback? Leave a reply to @Frohmanian on X or open a GitHub issue.
 ```
 
 ## Quickstart
@@ -103,13 +103,13 @@ Local verification: **53/53 unit tests pass**; the three examples exit 1, 1 and 
 | 01 / Newcomers — your first 15 minutes | [cards/card_02_newcomers.png](cards/card_02_newcomers.png) |
 | 02 / Avid users — scale without noise | [cards/card_03_avid.png](cards/card_03_avid.png) |
 | 03 / Stuck or burning tokens? 60-second reset | [cards/card_04_recovery.png](cards/card_04_recovery.png) |
-| 04 / Run the diagnostic + need help? DM me | [cards/card_05_quickstart.png](cards/card_05_quickstart.png) |
+| 04 / Run the diagnostic + need help? reply or open an issue | [cards/card_05_quickstart.png](cards/card_05_quickstart.png) |
 
 ![Cover](cards/card_01_cover.png)
 
 Re-render the cards (needs headless Chrome/Chromium and Pillow): `python3 tools/render_cards.py`. The renderer fills test counts and example scores from live runs.
 
-## GBK Playbook series
+## GBS Playbook series
 
 - Playbook 01 — Token-Budget Autopilot: [BenFrohman/token-budget-autopilot](https://github.com/BenFrohman/token-budget-autopilot)
 - Playbook 02 — Prototype to Shipped Repo: [BenFrohman/prototype-to-shipped-repo](https://github.com/BenFrohman/prototype-to-shipped-repo)
@@ -127,7 +127,7 @@ Re-render the cards (needs headless Chrome/Chromium and Pillow): `python3 tools/
 
 ## Community help
 
-**Stuck on setup, loops, or workflows? Follow & DM [@BenFrohman](https://x.com/BenFrohman) on X — happy to help.**
+**Stuck on setup, loops, or workflows? Questions or feedback? Leave a reply to [@Frohmanian](https://x.com/Frohmanian) on X or open a GitHub issue.**
 
 Whether you are just starting, building something ambitious, or your bot is stuck in a loop, you are welcome to reach out.
 
