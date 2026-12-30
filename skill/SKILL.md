@@ -30,6 +30,8 @@ python3 scripts/field_check.py checklist --level <newcomer|avid|stuck>
 
 Exit `0` = ready, `1` = needs tightening, `2` = usage error. Score is 0-100; ready means score >= 80 and no blocking issue.
 
+The CLI automatically accepts short, single-goal everyday questions and lookups as quick asks (100/100, ready). If the output says `mode: quick ask`, tell the user to send the question as is; do not require a build-task rewrite. Build tasks keep the full scoring.
+
 Without the CLI, check the five failure modes by hand:
 
 | Failure mode | Detected when | Fix |

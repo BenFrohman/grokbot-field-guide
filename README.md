@@ -38,6 +38,10 @@ python3 scripts/field_check.py checklist --level newcomer|avid|stuck [--json]
 
 A prompt is **ready** when its score is at least 80 and no blocking issue is detected. The report lists each detected issue with its evidence and fix, a rewritten scoped template (goal, inputs, deliverable, verification, stop rule), and next steps for the segment. The segment is inferred when `--level` is omitted.
 
+### Everyday quick asks
+
+A short, single-goal question or lookup, such as "find me a good burger spot near me tonight lol" or "what time does Target close", is detected automatically as a **quick ask**. It scores 100/100 and is ready without naming a deliverable, verification check or stop rule. This applies to one-line informational asks of up to 30 words and 240 characters. Build tasks, multi-step requests and vague hype goals still use the strict scoring above. With `--json`, a quick ask has `"mode": "quick_ask"` and empty `checks`, because the build checks do not apply.
+
 Exit codes: `0` ready, `1` needs tightening, `2` usage error (missing input, empty prompt, unreadable file, invalid level).
 
 ## Examples (verified locally)
@@ -93,7 +97,7 @@ mkdir -p .grok/skills/grokbot-field-guide
 cp skill/SKILL.md .grok/skills/grokbot-field-guide/
 ```
 
-Local verification: **53/53 unit tests pass**; the three examples exit 1, 1 and 0 as shown above.
+Local verification: **58/58 unit tests pass**; the three examples exit 1, 1 and 0 as shown above.
 
 ## Visual playbook
 
@@ -128,6 +132,8 @@ Re-render the cards (needs headless Chrome/Chromium and Pillow): `python3 tools/
 ## Community help
 
 **Stuck on setup, loops, or workflows? Questions or feedback? Leave a reply to [@Frohmanian](https://x.com/Frohmanian) on X or open a GitHub issue.**
+
+Found a prompt it scores wrong? Reply on X or open an issue; it becomes a test. Leave out personal details. Community cases live in [tests/fixtures/community_edge_cases.json](tests/fixtures/community_edge_cases.json); appending an entry there adds it to the test run.
 
 Whether you are just starting, building something ambitious, or your bot is stuck in a loop, you are welcome to reach out.
 

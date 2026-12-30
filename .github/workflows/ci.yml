@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Compile
-        run: python3 -m py_compile scripts/field_check.py tests/test_field_check.py tools/render_cards.py
+        run: python3 -m py_compile scripts/field_check.py tests/test_field_check.py tests/test_community_edge_cases.py tools/render_cards.py
       - name: Unit tests
         run: python3 -m unittest discover -s tests -v
       - name: Newcomer example needs tightening (exit 1)
