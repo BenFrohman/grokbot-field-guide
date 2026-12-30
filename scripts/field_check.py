@@ -18,7 +18,7 @@ import json
 import re
 import sys
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 LEVELS = ("newcomer", "avid", "stuck")
 READY_THRESHOLD = 80
 HELP_FOOTER = "Stuck on setup, loops, or workflows? Questions or feedback? Leave a reply to @Frohmanian on X or open a GitHub issue."
@@ -302,11 +302,127 @@ NEXT_STEPS = {
 }
 
 
+# ---------------------------------------------------------------- quick asks
+QUICK_ASK_NOTE = (
+    "Quick ask: no build checks needed. For build tasks, name the artifact, the check and a stop rule."
+)
+QUICK_ASK_MAX_WORDS = 30
+
+# Quick asks are informational only. Anything about producing or changing
+# artifacts, running agent work, or taking an action keeps strict scoring.
+QUICK_ASK_EXCLUDE = re.compile(
+    r"\b(?:"
+    r"files?|cod(?:e|es|ing)|repos?|repositor(?:y|ies)|deploy\w*|pipelines?|script\w*|"
+    r"git|github|gitlab|ci|cli|apis?|apps?|applications?|websites?|web ?pages?|web ?sites?|"
+    r"bots?|agents?|workflows?|routines?|automat\w*|program(?:s|ming)?|software|"
+    r"functions?|modules?|endpoints?|databases?|servers?|docker|containers?|"
+    r"python|javascript|typescript|sql|html|css|json|yaml|csv|"
+    r"build\w*|built|fix\w*|debug\w*|refactor\w*|implement\w*|install\w*|"
+    r"configur\w*|migrat\w*|writ(?:e|es|ing)|rewrit\w*|creat\w*|generat\w*|develop\w*|design\w*|"
+    r"publish\w*|push\w*|commit\w*|merg(?:e|es|ing)|pull requests?|"
+    r"test(?:s|ing)?|bugs?|errors?|"
+    r"documents?|docs?|readme|reports?|spreadsheets?|slides?|presentations?|datasets?|"
+    r"folders?|director(?:y|ies)|skills?|playbooks?|templates?|"
+    r"delet\w*|remov\w*|overwrit\w*|send\w*|emails?|scrap(?:e|es|ing)|upload\w*|download\w*|"
+    r"buy\w*|purchas\w*|pay\w*|transfer\w*|"
+    r"steps?|step-by-step|plan\w*|research|analy[sz]\w*|optimi[sz]\w*|launch\w*|improve\w*|"
+    r"forever|until|keep|monitor\w*|every (?:day|hour|week|morning)|daily|constantly|"
+    r"make|making|do something|success\w*|famous|viral|millionaire|rich|wealthy|grow\w*"
+    r")\b",
+    re.IGNORECASE,
+)
+QUICK_ASK_MULTI = re.compile(
+    r"[;,:]|\n|\r|[.!?]\s*\S|"
+    r"\b(?:then|also|plus|afterwards|after that|meanwhile|firstly|secondly|finally)\b|"
+    r"(?<=\S)\s+(?:what(?:'s| is| are)|where(?:'s| is| are)|when(?:'s| is| does)|who(?:'s| is)|how(?:'s| is))\b|"
+    r"\b(?:and|or|&)\s+(?:(?:can|could|will|would|please)\s+)?"
+    r"(?:you\s+)?(?:what|what's|where|where's|when|who|why|how|which|is|are|do|does|did|"
+    r"find|tell|show|give|get|look|search|recommend|suggest|check|make|call|book|order|"
+    r"remind|set|start|stop|run|add|update|explain|translate|help)\b",
+    re.IGNORECASE,
+)
+QUICK_ASK_START = re.compile(
+    r"^(?:"
+    r"what|what's|whats|where|where's|wheres|when|when's|who|who's|whose|which|why|how|how's|"
+    r"is|are|was|were|do|does|did|can|could|will|would|should|has|have|"
+    r"find|look up|lookup|search for|recommend|suggest|show me|tell me|give me|get me|"
+    r"explain|translate|convert|define|any|weather|forecast|"
+    r"i'm looking for|looking for"
+    r")\s+(.+)$",
+    re.IGNORECASE,
+)
+QUICK_ASK_FILLER = {
+    "a", "an", "the", "me", "my", "us", "it", "this", "that", "something", "anything",
+    "stuff", "things", "thing", "cool", "good", "great", "nice", "best", "better",
+    "some", "any", "i", "you", "we", "do", "should", "can", "could", "would", "is",
+    "are", "to", "for", "of", "now", "please", "up", "with", "about", "help", "all",
+    "life", "be", "am", "what's", "what", "how", "there", "here", "just", "now",
+}
+QUICK_ASK_CASUAL = r"(?:lol|lmao|haha|hah|please|pls|plz|thanks|thank you|thx|ty)"
+
+
+def is_quick_ask(text):
+    """True for one short, conversational, informational lookup or question."""
+    t = text.strip().lower().replace("\u2019", "'")
+    if not t or len(t) > 240 or len(t.split()) > QUICK_ASK_MAX_WORDS:
+        return False
+    if _find(HYPE_PATTERNS, t) or _find(LOOP_HINTS, t) or QUICK_ASK_EXCLUDE.search(t):
+        return False
+    # Paths, file names, URLs, commands and structured formatting.
+    if re.search(r"[/\\@\x60{}<>=$]|\w\.\w", t):
+        return False
+    if len(_NUMBERED.findall(t)) or _find(STOP_PATTERNS, t):
+        return False
+
+    # Strip conversational openers, including "Hey, ..." and "quick question: ...".
+    opener = re.compile(
+        r"^(?:(?:hey|hi|hello|yo|ok|okay|so|um|uh|quick question|just wondering|please|pls|plz)"
+        r"(?:\s+(?:grok|sven))?(?:\s*[,!:]\s*|\s+))+"
+    )
+    t = opener.sub("", t, count=1).strip()
+    # Strip trailing punctuation, emoji and casual fillers.
+    trailing = re.compile(r"(?:\s+" + QUICK_ASK_CASUAL + r"|[\s?!.\u2600-\u27bf\U0001f300-\U0001faff])+$")
+    t = trailing.sub("", t).strip()
+    time_safe = re.sub(r"(?<=\d):(?=\d{2}\b)", "", t)
+    if QUICK_ASK_MULTI.search(time_safe):
+        return False
+    verbs, numbered = count_goals(t)
+    if len(verbs) > 1 or numbered:
+        return False
+
+    t = re.sub(r"^(?:(?:can|could|will|would) (?:you|u)(?: please| pls)?|help me|please)\s+", "", t)
+    m = QUICK_ASK_START.match(t)
+    if not m:
+        return False
+    words = re.findall(r"[a-z0-9]+(?:'[a-z]+)?", m.group(1))
+    if not any(w not in QUICK_ASK_FILLER for w in words):
+        return False
+    return True
+
+
 def diagnose(text, level=None):
     issues = detect(text)
     sc = score(issues)
     ready = is_ready(issues, sc)
     lvl = level or infer_level(text, issues)
+    if is_quick_ask(text):
+        return {
+            "tool": "field_check",
+            "version": VERSION,
+            "prompt": text.strip(),
+            "level": lvl,
+            "level_source": "flag" if level else "inferred",
+            "mode": "quick_ask",
+            "score": 100,
+            "threshold": READY_THRESHOLD,
+            "status": "ready",
+            "note": QUICK_ASK_NOTE,
+            "issues": [],
+            "checks": [],
+            "scoped_template": "",
+            "next_steps": ["Send the question as is and check the answer."],
+            "help": HELP_FOOTER,
+        }
     ordered = [k for k in MODES if k in issues]
     return {
         "tool": "field_check",
@@ -393,6 +509,20 @@ def checklist(level):
 # ---------------------------------------------------------------- rendering
 def render_diagnose(r):
     out = []
+    if r.get("mode") == "quick_ask":
+        return "\n".join([
+            "GROK BOT FIELD CHECK // diagnose",
+            "level: %s (%s)" % (r["level"], r["level_source"]),
+            "mode: quick ask",
+            "prompt: %s" % _goal_phrase(r["prompt"]),
+            "",
+            "readiness score: %d/100  (ready threshold %d)" % (r["score"], r["threshold"]),
+            "status: %s" % ("READY" if r["status"] == "ready" else "NEEDS TIGHTENING"),
+            "",
+            r["note"],
+            "",
+            r["help"],
+        ])
     out.append("GROK BOT FIELD CHECK // diagnose")
     out.append("level: %s (%s)" % (r["level"], r["level_source"]))
     out.append("prompt: %s" % _goal_phrase(r["prompt"]))

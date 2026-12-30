@@ -1,0 +1,125 @@
+{
+  "description": "Prompts reported by the community where scoring needed a closer look. Append new cases here; tests/test_community_edge_cases.py runs every entry. Keep prompts free of personal details and omit usernames.",
+  "cases": [
+    {
+      "prompt": "find me a good burger spot near me tonight lol",
+      "source": "reported in X replies, Dec 30 2026",
+      "expected_mode": "quick_ask",
+      "expected_status": "ready"
+    },
+    {
+      "prompt": "hey can you find me a good burger spot near me tonight lol",
+      "source": "reported in X replies, Dec 30 2026",
+      "expected_mode": "quick_ask",
+      "expected_status": "ready"
+    },
+    {
+      "prompt": "what's the weather like today?",
+      "source": "regression case",
+      "expected_mode": "quick_ask",
+      "expected_status": "ready"
+    },
+    {
+      "prompt": "hey, will it rain tomorrow lol",
+      "source": "regression case",
+      "expected_mode": "quick_ask",
+      "expected_status": "ready"
+    },
+    {
+      "prompt": "quick question: why is the sky blue?",
+      "source": "regression case",
+      "expected_mode": "quick_ask",
+      "expected_status": "ready"
+    },
+    {
+      "prompt": "what time does Target close",
+      "source": "regression case",
+      "expected_mode": "quick_ask",
+      "expected_status": "ready"
+    },
+    {
+      "prompt": "can you recommend a good pizza place nearby?",
+      "source": "regression case",
+      "expected_mode": "quick_ask",
+      "expected_status": "ready"
+    },
+    {
+      "prompt": "fix my repo lol",
+      "source": "regression case",
+      "expected_mode": "build",
+      "expected_status": "needs_tightening"
+    },
+    {
+      "prompt": "can you find the bug in my code lol",
+      "source": "regression case",
+      "expected_mode": "build",
+      "expected_status": "needs_tightening"
+    },
+    {
+      "prompt": "could you deploy this",
+      "source": "regression case",
+      "expected_mode": "build",
+      "expected_status": "needs_tightening"
+    },
+    {
+      "prompt": "how do I set up a pipeline",
+      "source": "regression case",
+      "expected_mode": "build",
+      "expected_status": "needs_tightening"
+    },
+    {
+      "prompt": "find me a script that sorts names",
+      "source": "regression case",
+      "expected_mode": "build",
+      "expected_status": "needs_tightening"
+    },
+    {
+      "prompt": "can you find my notes.txt lol",
+      "source": "regression case",
+      "expected_mode": "build",
+      "expected_status": "needs_tightening"
+    },
+    {
+      "prompt": "make money, fix everything, go viral",
+      "source": "regression case",
+      "expected_mode": "build",
+      "expected_status": "needs_tightening"
+    },
+    {
+      "prompt": "hey how do I make money and go viral lol",
+      "source": "regression case",
+      "expected_mode": "build",
+      "expected_status": "needs_tightening"
+    },
+    {
+      "prompt": "tell me how to make money",
+      "source": "regression case",
+      "expected_mode": "build",
+      "expected_status": "needs_tightening"
+    },
+    {
+      "prompt": "what's the weather today and find me a burger spot",
+      "source": "regression case",
+      "expected_mode": "build",
+      "expected_status": "needs_tightening"
+    },
+    {
+      "prompt": "tell me something cool",
+      "source": "regression case",
+      "expected_mode": "build",
+      "expected_status": "needs_tightening"
+    },
+    {
+      "prompt": "how can I become rich",
+      "source": "regression case",
+      "expected_mode": "build",
+      "expected_status": "needs_tightening"
+    },
+    {
+      "prompt": "what's the weather today what's the news",
+      "source": "regression case",
+      "expected_mode": "build",
+      "expected_status": "needs_tightening"
+    }
+  ]
+}
